@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrimeTec Suite — Portail de Démonstrations en Direct (Algérie)</title>
+<meta name="description" content="Testez en direct les logiciels métier 100 % hors-ligne PrimeTec Suite : WMS Entrepôt, POS Lite, Food Restaurant et Edu École." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #141413;
+    --muted: #4A4A46;
+    --subtle: #787772;
+    --rule: #D6D4CE;
+    --stone: #F5F4F0;
+    --accent: #0D5C63;
+    --accent-soft: #E8F3F4;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.55;
+  }
+  .mono { font-family: "IBM Plex Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .ar { font-family: "IBM Plex Sans Arabic", sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    background: var(--ink);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .brand-title { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; }
+  .brand-sub { font-size: 12px; color: var(--subtle); }
+  .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: var(--white);
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+  }
+  .btn:hover { opacity: 0.88; }
+
+  .hero {
+    padding: 36px 0 28px;
+    border-bottom: 2px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: end;
+  }
+  .kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h1 { font-size: 36px; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 8px; }
+  .hero-ar { font-size: 18px; color: var(--muted); font-weight: 600; }
+  .hero-desc { font-size: 14.5px; color: var(--muted); }
+  .hero-desc strong { color: var(--ink); }
+
+  .notice {
+    margin-top: 20px;
+    padding: 12px 16px;
+    background: var(--stone);
+    border-left: 3px solid var(--accent);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .card {
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--white);
+  }
+  .card.featured { border-top-color: var(--accent); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    background: var(--stone);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .card.featured .tag { background: var(--accent-soft); color: var(--accent); }
+  .card h2 { font-size: 21px; letter-spacing: -0.015em; }
+  .card-ar { font-size: 14px; color: var(--subtle); font-weight: 600; margin-top: 2px; }
+  .card-desc { font-size: 13.5px; color: var(--muted); margin: 10px 0 14px; }
+
+  .features {
+    list-style: none;
+    margin-bottom: 16px;
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+  }
+  .features li {
+    font-size: 13px;
+    color: var(--ink);
+    padding: 3px 0 3px 14px;
+    position: relative;
+  }
+  .features li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .creds {
+    background: var(--stone);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .creds-label { color: var(--subtle); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: block; }
+  .copy-btn {
+    border: 1px solid var(--rule);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--ink); }
+
+  .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .cta-band {
+    background: var(--stone);
+    border-top: 2px solid var(--ink);
+    padding: 24px;
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .cta-band h2 { font-size: 20px; margin-bottom: 4px; }
+  .cta-band p { font-size: 14px; color: var(--muted); }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    color: var(--subtle);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 820px) {
+    .hero, .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark mono">PT</div>
+        <div>
+          <div class="brand-title">PrimeTec Suite</div>
+          <div class="brand-sub">Logiciels Métier 100 % Hors-Ligne · Algérie (FR / AR RTL)</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="https://azizou-houssem-eddine.github.io/primetec-wms-demo/" target="_blank">Dossier WMS (Vidéo + PDF)</a>
+        <a class="btn btn-primary" href="mailto:housssemazizou@gmail.com?subject=Demande%20d%E2%80%99installation%20PrimeTec%20Suite">Demander une Démo Sur Site</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker mono">Portail Officiel · 4 Logiciels Live</div>
+        <h1>Testez nos logiciels en conditions réelles.</h1>
+        <div class="hero-ar ar" dir="rtl">جرّب أنظمة برايم تك مباشرةً ببيانات جاهزة</div>
+      </div>
+      <p class="hero-desc">
+        Chaque démonstration ci-dessous exécute le <strong>vrai logiciel complet</strong> avec des données pré-remplies. En production chez nos clients, chaque solution fonctionne <strong>100 % hors-ligne sur Windows &amp; réseau local (LAN)</strong>, sans abonnement cloud obligatoire.
+      </p>
+    </section>
+
+    <div class="notice">
+      <span><strong>Réinitialisation automatique :</strong> chaque base de données de démo se remet à zéro toutes les 60 minutes.</span>
+      <span class="mono">Hébergement Démo · 1er chargement ~20–30s si veille</span>
+    </div>
+
+    <main class="grid">
+      <!-- 1. PrimeTec WMS -->
+      <article class="card featured">
+        <div>
+          <div class="card-top">
+            <div>
+              <h2>PrimeTec WMS</h2>
+              <div class="card-ar ar">برايم تك للمستودعات</div>
+            </div>
+            <span class="tag mono">Entrepôts · Grossistes</span>
+          </div>
+          <p class="card-desc">
+            Gestion d'entrepôts et stocks multi-emplacements pour grossistes, distributeurs, dépôts pharmaceutiques, pièces auto et établissements publics.
+          </p>
+          <ul class="features">
+            <li>Carte 2D interactive de l'entrepôt, Wave Picking &amp; Heatmap</li>
+            <li>Multi-PC LAN + application mobile PWA scanner sans Internet</li>
+            <li>Inventaire tournant ABC, lots/péremptions &amp; impression thermique</li>
+          </ul>
+        </div>
+        <div>
+          <div class="creds">
+            <div>
+              <span class="creds-label">Accès Démo</span>
+              <span class="mono"><strong>demo</strong> / <strong>demo1234</strong></span>
+            </div>
+            <button class="copy-btn mono" data-copy="demo / demo1234">Copier</button>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://primetec-wms-demo.onrender.com/web/" target="_blank">Ouvrir la Démo →</a>
+            <a class="btn" href="https://azizou-houssem-eddine.github.io/primetec-wms-demo/" target="_blank">Vidéo &amp; PDF</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. PrimeTec POS Lite -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <div>
+              <h2>PrimeTec POS Lite</h2>
+              <div class="card-ar ar">برايم تك لنقاط البيع</div>
+            </div>
+            <span class="tag mono">Commerce · Supérettes</span>
+          </div>
+          <p class="card-desc">
+            Caisse rapide, gestion commerciale, suivi de trésorerie et contrôle anti-fraude employés pour magasins, supérettes et commerces multi-postes.
+          </p>
+          <ul class="features">
+            <li>Caisse rapide code-barres + vente avancée &amp; crédits clients</li>
+            <li>Achats fournisseurs, dépenses, alertes stock faible &amp; rapports</li>
+            <li>Clôture de caisse, journal d'audit caissiers &amp; impression 80mm</li>
+          </ul>
+        </div>
+        <div>
+          <div class="creds">
+            <div>
+              <span class="creds-label">Accès Démo</span>
+              <span class="mono"><strong>admin@admin.com</strong> / <strong>primetec</strong> (PIN: <strong>1</strong>)</span>
+            </div>
+            <button class="copy-btn mono" data-copy="admin@admin.com / primetec">Copier</button>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://primetec-pos-lite-demo.onrender.com" target="_blank">Ouvrir la Démo →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. PrimeTec Food -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <div>
+              <h2>PrimeTec Food</h2>
+              <div class="card-ar ar">برايم تك للمطاعم والوجبات السريعة</div>
+            </div>
+            <span class="tag mono">Restaurants · Fast-Food</span>
+          </div>
+          <p class="card-desc">
+            Système tactile de prise de commande, plan de tables, écran cuisine (KDS) et contrôle des ventes pour restaurants, pizzerias, cafés et fast-foods.
+          </p>
+          <ul class="features">
+            <li>Caisse tactile Fast-Food &amp; gestion de salles / tables en direct</li>
+            <li>Bons cuisine (KOT), options/suppléments &amp; ouverture/fermeture caisse</li>
+            <li>Interface bilingue FR / AR RTL + tickets thermiques 80mm</li>
+          </ul>
+        </div>
+        <div>
+          <div class="creds">
+            <div>
+              <span class="creds-label">Accès Démo</span>
+              <span class="mono"><strong>admin@primetec.dz</strong> / <strong>primetec</strong> (PIN: <strong>1</strong>)</span>
+            </div>
+            <button class="copy-btn mono" data-copy="admin@primetec.dz / primetec">Copier</button>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://primetec-food-demo.onrender.com" target="_blank">Ouvrir la Démo →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. PrimeTec Edu -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <div>
+              <h2>PrimeTec Edu</h2>
+              <div class="card-ar ar">برايم تك للمدارس ومراكز التدريب</div>
+            </div>
+            <span class="tag mono">Écoles · Formation</span>
+          </div>
+          <p class="card-desc">
+            ERP de gestion pour écoles privées, centres de langues et cours de soutien : élèves, enseignants, groupes, présences et paiements mensuels.
+          </p>
+          <ul class="features">
+            <li>Inscriptions, cartes code-barres, dossiers &amp; suivi des absences</li>
+            <li>Gestion des groupes, salles, emplois du temps &amp; cours</li>
+            <li>Abonnements mensuels, reçus de paiement &amp; calcul part professeurs</li>
+          </ul>
+        </div>
+        <div>
+          <div class="creds">
+            <div>
+              <span class="creds-label">Accès Démo</span>
+              <span class="mono"><strong>admin@admin.com</strong> / <strong>primetec</strong> (PIN: <strong>1</strong>)</span>
+            </div>
+            <button class="copy-btn mono" data-copy="admin@admin.com / primetec">Copier</button>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://primetec-edu-demo.onrender.com" target="_blank">Ouvrir la Démo →</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section class="cta-band">
+      <div>
+        <h2>Installation sur site + Formation + Support Local</h2>
+        <p>Licence perpétuelle sans frais mensuels · Déploiement rapide (Blida · Aïn Defla · Chlef · Alger et toute l'Algérie).</p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="mailto:housssemazizou@gmail.com?subject=Demande%20de%20Devis%20PrimeTec%20Suite">Demander un Devis →</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 PrimeTec Suite — Solutions Logicielles B2B Hors-Ligne (Algérie)</span>
+      <span class="mono">housssemazizou@gmail.com</span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          const orig = btn.textContent;
+          btn.textContent = "Copié ✓";
+          setTimeout(() => (btn.textContent = orig), 1500);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>
